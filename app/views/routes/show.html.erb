@@ -1,0 +1,19 @@
+<h1 class="mb-4"><%= @route.name %></h1>
+<h2>Through the bus station</h2>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th scope="col">Name of a station</th>
+      <th scope="col">Address</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @bus_stops.each do |bus_stop| %>
+      <tr>
+        <td><%= link_to bus_stop.name, bus_stop_path(bus_stop) %></td>
+        <td><%= bus_stop.address %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+<%= link_to "Return to the list of routes", routes_path, class: "btn btn-primary mt-3" %>

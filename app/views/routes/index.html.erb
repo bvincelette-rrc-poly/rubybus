@@ -1,0 +1,9 @@
+<h1 class="mb-4">List of routes</h1>
+<ul class="list-group">
+  <% @routes.each do |route| %>
+    <li class="list-group-item">
+      <%= link_to route.name, route_path(route) %>
+    </li>
+  <% end %>
+</ul>
+<%= link_to "Back to the homepage", root_path, class: "btn btn-primary mt-3" %>

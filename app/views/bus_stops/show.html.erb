@@ -1,0 +1,44 @@
+<h1 class="mb-4"><%= @bus_stop.name %></h1>
+<ul class="list-group mb-4">
+  <li class="list-group-item"><strong>Address:</strong> <%= @bus_stop.address %></li>
+  <li class="list-group-item"><strong>Latitude:</strong> <%= @bus_stop.latitude %></li>
+  <li class="list-group-item"><strong>Longitude:</strong> <%= @bus_stop.longitude %></li>
+</ul>
+
+<h2>Location map</h2>
+<div id="map" style="height: 400px; width: 100%;"></div>
+
+<h2>Passenger statistics</h2>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th scope="col">Date</th>
+      <th scope="col">The number of passengers per day</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @bus_stop.passengers.each do |passenger| %>
+      <tr>
+        <td><%= passenger.created_at.to_date %></td>
+        <td><%= passenger.daily_count %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+<%= link_to "Back to the homepage", root_path, class: "btn btn-primary mt-3" %>
+
+<script src="https://maps.googleapis.com/maps/api/js?key=AlzaSyACfPDxPMKSDjoGK2LcKZWSV6J03s73UGA&callback=initMap" async defer></script>
+<script>
+  function initMap() {
+    var location = { lat: <%= @bus_stop.latitude || 0 %>, lng: <%= @bus_stop.longitude || 0 %> };
+    var map = new google.maps.Map(document.getElementById("map"), {
+      zoom: 12,
+      center: location
+    });
+    new google.maps.Marker({
+      position: location,
+      map: map,
+      title: "<%= @bus_stop.name %>"
+    });
+  }
+</script>
