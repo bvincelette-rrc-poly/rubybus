@@ -20,7 +20,7 @@ gem "jbuilder"
 gem 'faker'
 # Use Redis adapter to run Action Cable in production
 # gem "redis", "~> 4.0"
-gem 'bootstrap', '~> 5.3.0'
+gem 'bootstrap', '~> 5.3.5'
 gem 'sassc-rails'
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
